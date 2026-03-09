@@ -1,5 +1,6 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8"
     pageEncoding="UTF-8"%>
+<%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <!DOCTYPE html>
 <html>
 <head>
@@ -18,39 +19,68 @@
 
 </style>
 </head>
+
 <body>
 <header>
 	<h1>개시판</h1>
 </header>
-<nav>
-	<a href="login.jsp">로그인...</a>
-	<a href="signUp.jsp">회원등록...</a>
-</nav>
-<nav>
-	<a href="writer.jsp">개시글 작성</a><br>
-	<a href="lookUp.jsp">개시글 조회(수정, 삭제)</a>
-</nav>
+
+<div id="headNav">
+	<c:if test="${sessionScope.nick == null }">
+	<nav>
+		<ul>
+			<li><a href="login.jsp">로그인...</a></li>
+			<li><a href="signUp.jsp">회원등록...</a></li>
+		</ul>
+	</nav>
+	</c:if>
+	
+	<c:if test="${sessionScope.nick != null }">
+	<nav>
+		<form action="logOutServlet" method="POST">
+			<input type="submit" value="로그아웃">
+		</form>
+	</nav>
+	<nav>
+		<ul>
+			<li><a href="myStatus.jsp">내 정보 수정</a></li>
+		</ul>
+		<ul>
+			<li><a href="writer.jsp">개시글 작성</a></li>
+			<li><a href="reWrite.jsp">개시글 조회(수정, 삭제)</a></li>
+		</ul>
+	</nav>
+	</c:if>
+	<c:if test="${sessionScope.nick == '자택관리인' }">
+		<ul>
+			<li><a href="adminPage.jsp">관리자 페이지</a></li>
+		</ul>
+	</c:if>
+	
+	<div>
+		로그인 정보: ${sessionScope.div_nick }<br>
+		로그인 정보: ${sessionScope.nick }<br>
+		${sessionScope.id }
+	</div>
+</div>
+
 
 <div>
 	<table>
 		<thead>
 		<tr>
-			<th>번호</td>
-			<th>작성자</td>
-			<th>제목</td>
-			<th>(댓글수)</td>
-			<th>작성일자</td>
+			<th>번호</th>
+			<th>작성자</th>
+			<th>제목</th>
+			<th>(댓글수)</th>
+			<th>작성일자</th>
 		</tr>
 		</thead>
 	
 		<tbody id="tbody"></tbody>
 	</table>
 </div>
-<%
-	session.setAttribute("nick","하이바라");
-	session.setAttribute("id","hi");
-	session.setAttribute("pw","bara");
-%>
+
 <script>
 	const tbody = document.querySelector("#tbody");
 	
@@ -95,6 +125,9 @@
 		console.log(b_no);
 		location.href = 'boardServlet?bordno=' + b_no;
 	});
+	
+	
+	
 </script>
 
 

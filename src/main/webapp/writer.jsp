@@ -10,10 +10,11 @@
 <header>
 	<h1>개시물 작성</h1>
 </header>
-<nav>
-	<a href="login.jsp">로그인...</a>
-	<a href="signUp.jsp">회원등록...</a>
-</nav>
+
+<div>
+	로그인 정보: ${sessionScope.div_nick }
+	로그인 정보: ${sessionScope.nick }
+</div>
 <nav>
 	<a href="lookUp.jsp">개시글 조회(수정, 삭제)</a>
 </nav>

@@ -59,6 +59,7 @@ public class boardServlet extends HttpServlet {
 			System.out.println("댓글창 불러오기");
 			while (rs2.next()) {
 				CommView cv = new CommView();
+				cv.setC_no(rs2.getString("c_no"));
 				cv.setBordno(rs2.getString("bordno"));
 				cv.setComm(rs2.getString("comm"));
 				cv.setC_nick(rs2.getString("c_nick"));
